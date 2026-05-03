@@ -1,0 +1,9 @@
+*.md
+.git
+.gitignore
+.env
+tests
+docs
+internal/db/docker-compose.yml
+internal/db/dockerfile
+internal/db/entrypoint.sh.sh

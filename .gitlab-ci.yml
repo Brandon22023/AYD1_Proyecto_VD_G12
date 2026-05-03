@@ -1,0 +1,90 @@
+image: docker:26
+
+
+
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+
+  BACKEND_IMAGE: "diegoalexp01/ayd1_backend"
+  FRONTEND_IMAGE: "diegoalexp01/ayd1_frontend"
+  TAG: "latest"
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: always
+    - when: never
+
+# ----------------- BUILD -----------------
+build:images:
+  stage: build
+  tags:
+    - runner_g12
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH =~ /^(release|hotfix)\/.+$/'
+      when: on_success
+    - when: never
+  script:
+    - echo "===== INICIO BUILD ====="
+    - docker info
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
+
+    - docker build -t "$BACKEND_IMAGE:$TAG" ./backend
+    - docker push "$BACKEND_IMAGE:$TAG"
+
+    - docker build -t "$FRONTEND_IMAGE:$TAG" ./frontend
+    - docker push "$FRONTEND_IMAGE:$TAG"
+
+    - echo "===== FIN BUILD ====="
+
+# ----------------- TEST -----------------
+test:unit:
+  stage: test
+  image: golang:1.23
+  tags:
+    - runner_g12
+  needs:
+    - build:images
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH =~ /^(release|hotfix)\/.+$/'
+      when: on_success
+    - when: never
+  script:
+    - echo "===== INICIO TEST ====="
+    - cd backend
+    - go test ./... -v
+    - echo "===== FIN TEST ====="
+
+# ----------------- DEPLOY ----------------
+deploy:compose:
+  stage: deploy
+  tags:
+    - runner_g12
+  image: docker:26
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: "unix:///var/run/docker.sock"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+      when: on_success
+    - when: never
+  script:
+    - echo "===== INICIO DEPLOY ====="
+    - docker info
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
+
+   
+    - echo "Eliminando contenedores conflictivos si existen..."
+    - docker rm -f go_backend react_frontend || true
+
+    - docker network prune -f
+    - docker volume prune -f
+
+    - docker compose pull
+    - docker compose up -d --remove-orphans --force-recreate
+    - docker image prune -f
+    - echo "===== FIN DEPLOY ====="

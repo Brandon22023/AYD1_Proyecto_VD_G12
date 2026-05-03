@@ -1,0 +1,1398 @@
+<div align="center">
+
+# Universidad de San Carlos de Guatemala
+
+## Facultad de Ingeniería
+
+### Escuela de Ciencias y Sistemas
+
+<br>
+
+**Curso:** Análisis y Diseño de Sistemas 1
+<br>
+**Tutor Académico:** José Manuel Ibarra Pirir
+
+<br>
+<br>
+
+# MANUAL TECNICO
+
+# Práctica: Sistema de Gestión de Espacios de Coworking
+
+# "WRKNHUB"
+
+<br>
+<br>
+
+### Listado de Integrantes
+
+|  Carnet   | Nombre Completo                   |
+| :-------: | :-------------------------------- |
+| 202300644 | Jeremy Estuardo Orellana Aldana   |
+| 202300813 | Brandon Antonio Marroquin Pérez   |
+| 202300582 | Paula Isabel Ejcalon Gonzales     |
+| 202300485 | Diego Alexander Pablo Subuyuj     |
+| 202200091 | Eduardo Antonio Reyes Pineda      |
+| 202307691 | Thanya Lisseth Mazariegos Morales |
+
+<br>
+<br>
+<br>
+
+**Fecha de entrega:**
+<br>
+18 de diciembre de 2025
+
+</div>
+
+---
+
+# Manual Técnico
+
+## Sistema de gestion de vuelos y alojamientos BKNG-HUB
+
+### Introducción
+
+En la actualidad, la gestión de alojamiento y vuelos requiere plataformas web que integren procesos clave como registro de usuarios, control de solicitudes, administración de socios y comunicación por correo, todo dentro de un entorno seguro y fácil de usar. Para lograrlo, no basta con que el sistema “funcione”: también debe ser escalable, modular y confiable, de forma que pueda crecer con la demanda y mantenerse con calidad a lo largo del tiempo. Por ello, este proyecto propone desarrollar una plataforma web para la interacción eficiente entre clientes, socios de alojamiento y administradores, respaldada por buenas prácticas de ingeniería de software, pruebas automatizadas (unitarias y end-to-end) y despliegue en la nube.
+
+### Objetivo General
+
+Desarrollar una plataforma web funcional y escalable para la gestión de alojamiento y vuelos, que permita la interacción eficiente entre clientes, socios y administradores, asegurando la calidad del software mediante la implementación de pruebas unitarias, pruebas end-to-end y despliegue en la nube.
+
+#### Objetivos especificos
+
+1. Diseñar e implementar los módulos principales del sistema según los roles definidos, partiendo de la identificación de los requerimientos de cada tipo de usuario, para garantizar que puedan ejecutar sus funciones clave mediante una interfaz intuitiva y segura.
+2. Establecer una base de código modular y testeable, integrando pruebas unitarias para validar el funcionamiento de componentes individuales y pruebas end-to-end para comprobar los flujos principales del sistema, asegurando estabilidad y confiabilidad antes y después del despliegue en la nube
+
+### 2. Stack Tecnológico
+
+La arquitectura seleccionada cumple con las restricciones del proyecto (Base de datos relacional y separación Backend/Frontend), utilizando tecnologías modernas de alto rendimiento.
+
+#### 2.1 Backend (Servidor)
+
+- **Lenguaje:** Go (Golang).
+- **Framework:** **Fiber**. Seleccionado por su eficiencia y baja latencia.
+- **Tiempo Real:** Librería oficial de **Fiber para WebSockets**. Gestiona la visualización en vivo del ocupamiento de cada salón en los 3 niveles del edificio.
+- **Autenticación:** Implementación de **JWT (JSON Web Tokens)** para manejo de sesiones, roles y tokens de verificación por correo.
+- **Servicios:** Integración SMTP para el envío de notificaciones (multas, cambios de tarjeta) y tokens de acceso.
+
+#### 2.2 Frontend (Cliente)
+
+- **Framework:** **React**.
+- **Lenguaje:** **TypeScript**. Añade tipado estático para reducir errores en tiempo de compilación.
+- **Estilizado:** **Tailwind CSS**. Utilizado para cumplir con los principios heurísticos de UI/UX (consistencia, diseño minimalista) sin usar plantillas preconstruidas.
+
+#### 2.3 Base de Datos
+
+- **Motor:** **SQL Server**. Requisito obligatorio para el almacenamiento relacional.
+- **Almacenamiento de Archivos:** Sistema de archivos (Local o Cloud) para guardar evidencias de sanciones, fotos de perfil y comprobantes de pago (PDF).
+
+#### 2.4 Herramientas de Desarrollo
+
+- **Repositorio Remoto:** **GitLab**. Se debe agregar al auxiliar (`findlesscopy`) como Owner.
+- **Gestión de Git:** **GitKraken**. Herramienta recomendada para la visualización del árbol de commits.
+- **Metodología:** GitFlow estricto.
+
+---
+
+### Requisitos del Sistema
+
+Para el correcto despliegue y funcionamiento del entorno de desarrollo, se requiere:
+
+#### Hardware
+
+- **Procesador:** Intel Core i5 / AMD Ryzen 5 o superior.
+- **RAM:** Mínimo 8 GB (Recomendado 16 GB para ejecutar SQL Server + Contenedores).
+- **Almacenamiento:** 20 GB de espacio libre.
+
+#### Software
+
+- **Sistema Operativo:** Windows 10/11, Linux (Ubuntu/Debian) o macOS.
+- **Lenguaje Go:** Versión 1.20 o superior.
+- **Runtime JS:** Node.js v18.x (LTS) y npm/yarn.
+- **Base de Datos:** SQL Server 2019/2022 Developer Edition o imagen Docker (`mcr.microsoft.com/mssql/server`).
+- **Cliente Git:** Git Bash y GitKraken.
+
+---
+
+### Guía de Instalación y Despliegue
+
+Sigue estos pasos para levantar el proyecto localmente:
+
+#### Paso 1: Configuración de Base de Datos
+
+1.  Levantar el servicio de SQL Server en el puerto `1433`.
+2.  Ejecutar el script DDL (`database/script.sql`) para crear la base de datos `WRKNHUB_DB` y sus tablas (Usuarios, Espacios, Reservas, Pagos, Sanciones).
+
+#### Paso 2: Configuración del Backend (Fiber)
+
+1.  Clonar el repositorio:
+    ```bash
+    git clone <url_gitlab>
+    cd backend
+    ```
+2.  Instalar dependencias de Go:
+    ```bash
+    go mod tidy
+    ```
+3.  Crear archivo `.env` en la raíz del backend con las credenciales:
+    ```env
+    DB_PORT=1433
+    DB_USER=sa
+    DB_PASSWORD=<tu_password>
+    JWT_SECRET=<clave_secreta>
+    SMTP_EMAIL=<correo_emisor>
+    ```
+4.  Ejecutar el servidor:
+    ```bash
+    go run main.go
+    ```
+
+#### Paso 3: Configuración del Frontend (React)
+
+1.  Abrir una nueva terminal y navegar a la carpeta del cliente:
+    ```bash
+    cd frontend
+    ```
+2.  Instalar dependencias de Node:
+    ```bash
+    npm install
+    ```
+3.  Iniciar el servidor de desarrollo:
+    ```bash
+    npm run dev
+    ```
+4.  Acceder desde el navegador a `http://localhost:5173` (o el puerto que indique Vite/React).
+
+---
+
+---
+
+### Estrategia de Versionamiento (GitFlow)
+
+El proyecto utiliza una estrategia de ramas estricta para garantizar la calidad del código:
+
+1.  **Main/Master:** Código de producción. Solo recibe merges de _Release_ o _Hotfix_.
+2.  **Develop:** Rama de integración principal.
+3.  **Features:** Ramas temporales para desarrollo de funcionalidades.
+    - _Formato:_ `Feature/Nombre_Carnet` (Ej: `Feature/Login_202300644`).
+    - Se mezclan hacia `Develop`.
+4.  **Release:** Preparación de la versión `1.0.0`. Se mezcla a `Main` y `Develop`.
+5.  **Hotfix:** Corrección de errores críticos en producción (`hotfix/v#`).
+
+### Requerimientos Funcionales
+
+- El sistema permite registrar clientes.
+
+- El sistema permite registrar socios de alojamiento.
+
+- El sistema permite registrar compañías aéreas.
+
+- El sistema permite registrar administradores (solo desde un administrador existente).
+
+- El sistema permite iniciar sesión para los 4 tipos de usuario (Cliente / Socio / Aerolínea / Administrador).
+
+- El sistema valida el inicio de sesión mediante correo electrónico (y contraseña).
+
+- El sistema ofrece una opción para generar sugerencia de contraseña segura.
+
+- El sistema notifica al socio que su solicitud será verificada.
+
+- El sistema permite al socio cambiar su contraseña.
+
+- El sistema permite crear credenciales para aerolíneas (usuario/contraseña) después de una reunión.
+
+- El sistema valida al administrador mediante correo y token (doble factor).
+
+- El sistema permite al administrador aceptar o rechazar solicitudes de socios.
+
+- El sistema notifica por correo la aceptación, rechazo o cambios de estado.
+
+- El sistema permite al administrador ver solicitudes pendientes.
+
+- El sistema permite al administrador crear otros administradores.
+
+### Requerimientos No Funcionales
+
+- El sistema debe responder a operaciones de inicio de sesión en menos de 2 segundos.
+
+- Las contraseñas deben almacenarse hasheadas (no en texto plano).
+
+- El sistema debe registrar logs de accesos (admin, socio, aerolínea).
+
+- Debe soportar X usuarios concurrentes sin degradación notable.
+
+### Reglas de Negocio
+
+- Para registrar un cliente se deben completar 4 campos obligatorios.
+
+- Para registrar un socio se deben completar 8 campos obligatorios.
+
+- Para registrar una aerolínea se deben completar 5 campos obligatorios.
+
+- La contraseña debe ingresarse dos veces y coincidir.
+
+- El token de verificación de cliente debe ser de 6 caracteres.
+
+- Un socio solo puede iniciar sesión si verificó su correo y fue aceptado por el administrador.
+
+- Al aceptar al socio, el sistema envía una contraseña temporal.
+
+- Los administradores requieren token adicional para ingresar.
+
+### Diagrama de Casos de Uso
+
+![alt text](casos_de_uso.svg)
+
+Este diagrama representa el funcionamiento general de la plataforma BKNG-HUB, un sistema de gestión de vuelos y alojamientos en el que interactúan cuatro actores principales: Cliente, Socio de Alojamiento, Compañía Aérea y Administrador.
+
+El Cliente es el usuario final del sistema, quien puede registrarse e iniciar sesión para acceder a las funcionalidades principales de la plataforma. Entre sus acciones más importantes se encuentran la búsqueda y reserva de alojamientos y vuelos, la realización de pagos para confirmar sus servicios, la calificación de los servicios utilizados y la generación de reportes en caso de inconvenientes, lo que le permite gestionar de forma completa su experiencia dentro de la plataforma.
+
+El Socio de Alojamiento representa a los proveedores de hospedaje. Este actor puede registrarse e iniciar sesión para administrar los alojamientos que ofrece, incluyendo su creación, modificación y visualización de reservas. Además, puede generar cupones promocionales, solicitar cambios en su perfil y generar reportes relacionados con sus ingresos y el uso de sus alojamientos, permitiendo un control adecuado de su participación en la plataforma.
+
+La Compañía Aérea es responsable de la gestión de los vuelos disponibles en el sistema. Puede solicitar acceso a la plataforma, iniciar sesión una vez aprobada y administrar sus vuelos, incluyendo la creación, edición y notificación de cambios importantes como cancelaciones o retrasos. Asimismo, tiene la capacidad de generar cupones y reportes que reflejan el desempeño y uso de sus servicios dentro del sistema.
+
+El Administrador cumple un rol central en la plataforma, ya que es el encargado de garantizar el correcto funcionamiento y la seguridad del sistema. Este actor accede mediante un proceso de autenticación con doble factor, puede aprobar o rechazar solicitudes de socios y compañías aéreas, gestionar usuarios, atender y resolver reportes, validar cambios de perfil y generar reportes generales del sistema. Su intervención asegura el control administrativo, la validación de información y la correcta operación de BKNG-HUB.
+
+### Historias de Usuario
+
+---
+
+## 1. Registro de clientes
+
+**Historia de usuario:**  
+Como usuario, quiero poder registrarme como cliente en la plataforma para acceder a los servicios de reserva de vuelos y alojamientos.
+
+- **Descripción:**  
+  Implementar el registro de clientes solicitando información básica y validando el correo electrónico.
+- **Criterios de aceptación:**  
+  ▪ El sistema solicita nombre, apellido, teléfono, correo y contraseña.  
+  ▪ El correo debe verificarse mediante un token enviado por email.  
+  ▪ El usuario no puede iniciar sesión sin verificar su correo.
+- **Prioridad:** Alta
+- **Estimación:** 5 puntos
+
+---
+
+## 2. Inicio de sesión seguro
+
+**Historia de usuario:**  
+Como usuario registrado, quiero iniciar sesión de forma segura para acceder a mi cuenta y funcionalidades.
+
+- **Descripción:**  
+  Implementar el login con validaciones según el rol del usuario.
+- **Criterios de aceptación:**  
+  ▪ El usuario puede iniciar sesión con credenciales válidas.  
+  ▪ El sistema muestra mensajes claros ante errores.  
+  ▪ Los administradores usan doble autenticación.
+- **Prioridad:** Alta
+- **Estimación:** 5 puntos
+
+---
+
+## 3. Búsqueda de alojamientos
+
+**Historia de usuario:**  
+Como cliente, quiero buscar alojamientos mediante filtros para encontrar la mejor opción según mis necesidades.
+
+- **Descripción:**  
+  Permitir la búsqueda y filtrado de alojamientos disponibles.
+- **Criterios de aceptación:**  
+  ▪ Buscar por destino, nombre y socio de alojamiento.  
+  ▪ Filtrar por precio, calificación y capacidad.  
+  ▪ Mostrar resultados ordenados correctamente.
+- **Prioridad:** Alta
+- **Estimación:** 8 puntos
+
+---
+
+## 4. Reserva de alojamientos
+
+**Historia de usuario:**  
+Como cliente, quiero reservar un alojamiento en fechas específicas para planificar mi estadía.
+
+- **Descripción:**  
+  Implementar la reserva validando fechas y disponibilidad.
+- **Criterios de aceptación:**  
+  ▪ No permitir fechas traslapadas.  
+  ▪ Calcular automáticamente el costo total.  
+  ▪ Confirmar la reserva tras el pago.
+- **Prioridad:** Alta
+- **Estimación:** 8 puntos
+
+---
+
+## 5. Búsqueda y reserva de vuelos
+
+**Historia de usuario:**  
+Como cliente, quiero buscar y reservar vuelos para completar mi plan de viaje.
+
+- **Descripción:**  
+  Permitir búsqueda de vuelos y su posterior reserva.
+- **Criterios de aceptación:**  
+  ▪ Buscar por destino, fecha y aerolínea.  
+  ▪ Filtrar por precio, duración y calificación.  
+  ▪ Reservar con al menos 24 horas de anticipación.
+- **Prioridad:** Alta
+- **Estimación:** 8 puntos
+
+---
+
+## 6. Gestión de pagos
+
+**Historia de usuario:**  
+Como cliente, quiero pagar mis reservas de forma segura para confirmar mis servicios.
+
+- **Descripción:**  
+  Implementar pagos simulados con validaciones.
+- **Criterios de aceptación:**  
+  ▪ Validar tarjetas con algoritmo de Luhn.  
+  ▪ Confirmar reserva solo si el pago es exitoso.  
+  ▪ Mantener el carrito aunque el usuario cierre sesión.
+- **Prioridad:** Alta
+- **Estimación:** 10 puntos
+
+---
+
+## 7. Gestión de alojamientos (Socio)
+
+**Historia de usuario:**  
+Como socio de alojamiento, quiero registrar y administrar mis alojamientos para ofrecerlos a los clientes.
+
+- **Descripción:**  
+  Permitir al socio crear, editar y desactivar alojamientos.
+- **Criterios de aceptación:**  
+  ▪ Registrar alojamiento con datos obligatorios y fotos.  
+  ▪ Editar información cuando sea necesario.  
+  ▪ Opción de sacar del mercado sin eliminar.
+- **Prioridad:** Media
+- **Estimación:** 6 puntos
+
+---
+
+## 8. Gestión de vuelos (Compañía aérea)
+
+**Historia de usuario:**  
+Como compañía aérea, quiero registrar y administrar vuelos para ofrecerlos en la plataforma.
+
+- **Descripción:**  
+  Implementar la carga manual y por CSV de vuelos.
+- **Criterios de aceptación:**  
+  ▪ Cargar vuelos desde archivo CSV.  
+  ▪ Editar, retrasar o cancelar vuelos.  
+  ▪ Notificar a clientes afectados por correo.
+- **Prioridad:** Media
+- **Estimación:** 8 puntos
+
+---
+
+## 9. Gestión de usuarios (Administrador)
+
+**Historia de usuario:**  
+Como administrador, quiero gestionar usuarios para mantener el control y seguridad de la plataforma.
+
+- **Descripción:**  
+  Permitir al administrador visualizar, editar y vetar usuarios.
+- **Criterios de aceptación:**  
+  ▪ Ver usuarios por tipo de rol.  
+  ▪ Vetar usuarios indicando motivo.  
+  ▪ Notificar al usuario vetado por correo.
+- **Prioridad:** Alta
+- **Estimación:** 6 puntos
+
+---
+
+## 10. Reportes y estadísticas
+
+**Historia de usuario:**  
+Como administrador, quiero generar reportes para analizar el uso y rendimiento de la plataforma.
+
+- **Descripción:**  
+  Implementar generación de reportes en PDF y gráficas.
+- **Criterios de aceptación:**  
+  ▪ Descargar reportes en formato PDF.  
+  ▪ Visualizar gráficas de uso e ingresos.  
+  ▪ Consultar historial de vuelos y alojamientos.
+- **Prioridad:** Media
+- **Estimación:** 8 puntos
+
+---
+
+### Diagrama de Clases
+
+![alt text](diagrama_clase2.jpeg)
+
+## Descripción del Diagrama de Clases – BKNG-HUB
+
+El diagrama de clases modela la estructura general del sistema **BKNG-HUB**, una plataforma para la gestión de **vuelos y alojamientos**, contemplando los distintos tipos de usuarios y sus interacciones con los servicios del sistema.
+
+El sistema está diseñado bajo principios de **orientación a objetos**, utilizando **herencia, abstracción, composición y agregación**, con el fin de representar correctamente los roles y responsabilidades de cada entidad.
+
+---
+
+## Tipos de Usuarios del Sistema
+
+El sistema maneja cuatro tipos principales de usuarios:
+
+- **Clientes**
+- **Socios de alojamiento**
+- **Compañías aéreas**
+- **Administradores**
+
+Todos estos usuarios heredan de una clase abstracta común.
+
+---
+
+## Clase Abstracta: Usuario
+
+### Clase: `Usuario` (abstracta)
+
+Representa la entidad base para todos los usuarios del sistema.
+
+**Atributos:**
+
+- id : int
+- nombre : String
+- correo : String
+- password : String
+- estado : String
+
+**Métodos:**
+
+- login()
+- logout()
+- editarPerfil()
+
+**Función:**  
+Centraliza la información y comportamiento común de todos los usuarios, permitiendo la reutilización de código mediante herencia.
+
+---
+
+## Clases Especializadas de Usuario
+
+### Cliente
+
+Representa a los usuarios que utilizan la plataforma para reservar vuelos y alojamientos.
+
+**Atributos:**
+
+- apellido : String
+- telefono : String
+
+**Métodos:**
+
+- buscarServicios()
+- reservar()
+- pagar()
+- calificarServicio()
+- reportarServicio()
+
+---
+
+### SocioAlojamiento
+
+Representa a los propietarios de alojamientos registrados en la plataforma.
+
+**Atributos:**
+
+- cui : String
+- telefono : String
+- estadoSolicitud : String
+
+**Métodos:**
+
+- registrarAlojamiento()
+- editarAlojamiento()
+- generarCupon()
+- verReservas()
+
+---
+
+### Aerolinea
+
+Representa a las compañías aéreas que gestionan vuelos dentro del sistema.
+
+**Atributos:**
+
+- nombreCompania : String
+- nit : String
+- telefono : String
+
+**Métodos:**
+
+- registrarVuelo()
+- editarVuelo()
+- cancelarVuelo()
+- generarCupon()
+
+---
+
+### Administrador
+
+Usuario con privilegios de control y supervisión del sistema.
+
+**Atributos:**
+
+- nivelAcceso : int
+
+**Métodos:**
+
+- gestionarUsuarios()
+- aceptarSocios()
+- aceptarAerolineas()
+- gestionarReportes()
+- generarReportes()
+
+---
+
+## Gestión de Servicios
+
+### Alojamiento
+
+Representa los alojamientos ofrecidos por los socios.
+
+**Atributos:**
+
+- id : int
+- destino : String
+- precioNoche : double
+- capacidad : int
+- estado : String
+
+**Métodos:**
+
+- publicar()
+- ocultar()
+
+**Relación:**  
+Existe una **composición** entre `SocioAlojamiento` y `Alojamiento`, ya que un alojamiento no puede existir sin su socio.
+
+---
+
+### Vuelo
+
+Representa los vuelos ofrecidos por las aerolíneas.
+
+**Atributos:**
+
+- id : int
+- origen : String
+- destino : String
+- fecha : Date
+- precio : double
+- estado : String
+
+**Métodos:**
+
+- retrasar()
+- cancelar()
+
+**Relación:**  
+Existe una **composición** entre `Aerolinea` y `Vuelo`.
+
+---
+
+## Reservas y Pagos
+
+### Reserva
+
+Representa la reserva realizada por un cliente, ya sea de un vuelo, un alojamiento o ambos.
+
+**Atributos:**
+
+- id : int
+- fechaInicio : Date
+- fechaFin : Date
+- estado : String
+
+**Métodos:**
+
+- confirmar()
+- cancelar()
+
+**Relaciones:**
+
+- Un cliente puede realizar **una o muchas reservas**.
+- Una reserva puede estar asociada a **un vuelo y/o un alojamiento**.
+
+---
+
+### Pago
+
+Representa el proceso de pago asociado a una reserva.
+
+**Atributos:**
+
+- id : int
+- monto : double
+- metodo : String
+- estado : String
+
+**Métodos:**
+
+- procesarPago()
+- reembolsar()
+
+**Relación:**  
+Existe una **composición** entre `Reserva` y `Pago`, ya que una reserva no puede existir sin un pago confirmado.
+
+---
+
+## Reportes y Calificaciones
+
+### Reporte
+
+Permite a los clientes reportar problemas relacionados con vuelos o alojamientos.
+
+**Atributos:**
+
+- id : int
+- motivo : String
+- estado : String
+
+**Métodos:**
+
+- enviar()
+- cambiarEstado()
+
+**Relación:**  
+Los reportes son gestionados por el administrador.
+
+---
+
+### Calificacion
+
+Permite a los clientes calificar servicios utilizados.
+
+**Atributos:**
+
+- id : int
+- puntuacion : int
+- comentario : String
+
+**Métodos:**
+
+- registrar()
+
+---
+
+## Cupones
+
+### Cupon
+
+Representa descuentos generados por socios o aerolíneas.
+
+**Atributos:**
+
+- codigo : String
+- descuento : double
+- fechaExpiracion : Date
+
+**Métodos:**
+
+- validar()
+
+**Relaciones:**
+
+- Socios y aerolíneas pueden generar múltiples cupones.
+- Los clientes pueden canjear varios cupones.
+
+---
+
+## Relaciones Importantes
+
+- `Usuario` es la **clase base abstracta** del sistema.
+- Se utiliza **herencia** para especializar roles.
+- Se utiliza **composición** para modelar dependencias fuertes (Reserva–Pago, Socio–Alojamiento, Aerolínea–Vuelo).
+- Se utiliza **agregación** para relaciones flexibles como reservas, reportes y calificaciones.
+- Las multiplicidades permiten representar relaciones **uno a muchos (1..\*)**, garantizando escalabilidad del sistema.
+
+### Diagrama de secuencias
+
+![alt text](diagramasecuencias.png)
+
+El diagrama muestra, de forma general, cómo una persona usa la plataforma desde que se registra hasta que puede entrar y usarla. Primero, el usuario llena un formulario con sus datos y recibe un correo con un código para confirmar que su correo es válido; al ingresar ese código, su cuenta queda verificada. Luego puede iniciar sesión con su correo y contraseña. Si el usuario es un administrador, además debe ingresar un código extra que recibe para confirmar su identidad. Después, el administrador revisa las solicitudes de los socios que quieren formar parte de la plataforma y decide si los aprueba o los rechaza; si los aprueba, el socio recibe un correo con una contraseña temporal. Finalmente, el socio entra con esa contraseña temporal y el sistema le pide que cree una nueva contraseña personal, y a partir de ese momento ya puede usar la plataforma normalmente.
+
+![alt text](diagramasecuencias2.svg)
+
+El flujo inicia cuando el cliente se autentica en el sistema, realiza la búsqueda y selección de vuelos o alojamientos, efectúa el pago y confirma la reserva. Posteriormente, el sistema notifica al socio de alojamiento o a la aerolínea según el servicio reservado.
+Además, se contempla la posibilidad de que el cliente califique o reporte el servicio recibido, mientras que el administrador puede gestionar usuarios y revisar reportes, garantizando el control y correcto funcionamiento de la plataforma.
+
+### Diagrama de Componentes
+
+![alt text](<Diagrama componentes.png>)
+
+El cliente en el frontend envia solicitudes al backend.
+En el backend las peticiones pasan por los CORS y llegan a la API en Go Fiber, que se comunica por HTTP/JSON.
+La API usa Routes para dirigir cada solicitud a su modulo correspondiente: Login, Register, Admin.
+Los modulos ejecutan consultas SQL en SQL Server para guardar y obtener información.
+Para manejar imagenes se usa el endpoint para subir y ver alguna imagen.
+Para notificaciones el módulo Admin utiliza un Servicio de Correo (SMTP) conectado a Gmail.
+Ngrok se usa para exponer el backend en pruebas
+
+### Diagrama de Despliegue
+
+![alt text](image-3.png)
+
+El cliente entra desde su PC en el navegador y se conecta al frontend por HTTP/HTTPS en el puerto 5173.
+Todo corre en un servidor propio con Ubuntu Server (usa tu_servidor_ip) usando Docker Compose.
+Dentro de Docker hay 3 contenedores: frontend (React + Vite), backend (Go Fiber API) y la base de datos (SQL Server).
+El frontend levanta una SPA en el puerto 5173 y cuando necesita datos manda peticiones al backend por HTTP/JSON en el puerto 4000.
+El backend expone la API REST en el puerto 4000 y se conecta a SQL Server por TDS/SQL en el puerto 14332 para guardar y leer informacion en la base AYD_DATABASE.
+Cuando se suben o consultan imagenes, el backend es el que se encarga de guardarlos y leerlos.
+Para enviar correos el backend usa SMTP Gmail, y para que ese servicio se pueda usar desde afuera se usa Ngrok como tunel publico.
+
+### Diagrama Entidad Relacion
+
+![alt text](e_r.jpg)
+
+### Prototipos Realizados para la realizacion de las Interfaces (Mockups)
+
+![alt text](Interfaces.png)
+
+Este diagrama muestra las pantallas que ve una persona al usar la plataforma y cómo se mueve entre ellas. Primero, el usuario puede entrar con su correo y contraseña o ir a la pantalla de registro para crear una cuenta como cliente, socio o compañía. Si entra y el sistema se lo pide, debe ingresar un código de verificación y luego cambiar su contraseña por una nueva. Una vez dentro, accede a su portal según su tipo de usuario, donde puede ver y actualizar su información. Por otro lado, el administrador tiene un portal especial donde revisa las solicitudes de socios y aerolíneas pendientes, y decide si las acepta o las rechaza; según esa decisión, el sistema envía un correo avisando si la solicitud fue aprobada con una contraseña temporal o si fue rechazada.
+
+![alt text](mockups1.jpeg)
+
+Este diagrama representa el flujo de acciones que puede realizar un administrador, tanto como ver la solicitudes de registro de socios, como de registros de compañia agendando cirtas. De igual forma tenemos el apartado de registrar administradores y ver citas. Tenemos el apartado para ver los usuarios y el cabmio de perfil por solicitud tanto de socio como de aerolinea.
+
+![alt text](mockups2.jpeg)
+
+Luego aqui, tenemos la representacion del flujo de trabajo de un socio de alojamiento, tenemos como inicio ver sus alojamientos creados, de igual forma su boton para poder crear otro alojamiento. Tenemos el navbar que puede crear cupones para los clientes y que descuento tiene. Tenemos el apartado de reportar a los usuarios que usaron un alojamiento y por ultimo tenemos editar socio, el cual se mandara la solicitud al administrador.
+
+![alt text](mockups3.svg)
+
+Siguiente, tenemos el flujo de trabajo de una aerolinea. Este como principal tiene el crear vuelos, depende de que tipo de vuelo quiere el jefe hay sencillo y redondo. De igual forma de pueden cargar vuelos por medio de un csv. Tenemos el apartado para ver los reportes de ganancias por cada vuelo asi mismo el historial de vuelos vendidos. Tenemos el aparatado de cupones como el socio de alojamiento y por ultimo tenemos el editar perfil donde se enviara la solicitud al administrador.
+
+![alt text](mockups4.jpeg)
+
+Por ultimo tenemos el cliente, este tiene un flujo mas completo. Como primero tenemos el apartado de alojamiento el cual el usuario puede ver los alojamientos disponibles, teniendo la opcion de reservarlo y agregarlo al carrito de compras, luego tenemos el de vuelos. Este tiene la misma logica que los alojamiento de ver los detalles del vuelo y poder agregarlo al carrito de compras. Luego tenemos el apartado de pagos donde se podra registrar una tarejta con su saldo o el paypal. De igual forma tenemos el apartado para poder solicitar un reembolso por algun problema. Y por ultimo tenemos para reporta un problema tanto de una aerolinea o de un alojamiento.
+
+**MOCKUPS REALIZADOS EN LUCIDCHART**
+
+### Registro de Dailys
+
+Proyecto desarrollado con metodología ágil Scrum, uso de Trello para seguimiento de tareas y reuniones diarias para coordinación del equipo.
+
+Daily1
+![alt text](image-6.png)
+
+Daily2:
+![alt text](image-7.png)
+
+Daily3:
+![alt text](image-8.png)
+
+Daily4:
+![alt text](image-9.png)
+
+Daily5:
+![alt text](image-13.png)
+
+Daily6:
+![alt text](image-11.png)
+
+Kanban:
+![alt text](image-12.png)
+
+# Particiopacion
+![alt text](image-14.png)
+# Pruebas Unitarias
+
+## ¿Que es una prueba unitaria?
+
+Esta es una metodología de prueba de software que valida una unidad mínima de código de forma aislada, verificando que para entradas específicas produzca la salida esperada, normalmente simulando sus dependencias externas como base de datos, red o archivos.
+
+```GO
+// Para ejecutar las pruebas unitarias se utiliza el siguiente comando:
+go test ./...
+
+```
+
+### 1. Prueba para validar pin de paypal
+
+Verifica que el ingreso de pin sea el correcto
+
+```go
+func TestValidarPinCorreo_ValidTrue(t *testing.T) {
+	db, mock, err := sqlmock.New(sqlmock.QueryMatcherOption(sqlmock.QueryMatcherRegexp))
+	if err != nil {
+		t.Fatalf("sqlmock.New error: %v", err)
+	}
+	defer db.Close()
+	dbPtr := &db
+
+
+	mock.ExpectQuery(`SELECT TOP 1 id\s+FROM codigos_verificacion`).
+		WithArgs("alguien@gmail.com", "123456", sqlmock.AnyArg()).
+		WillReturnRows(sqlmock.NewRows([]string{"id"}).AddRow(99))
+
+
+	mock.ExpectExec(`UPDATE codigos_verificacion\s+SET usado = 1\s+WHERE id = @id`).
+		WithArgs(99).
+		WillReturnResult(sqlmock.NewResult(0, 1))
+
+	app := fiber.New()
+	app.Post("/pin/validar", ValidarPinCorreo(dbPtr))
+
+	body := []byte(`{"correo":"alguien@gmail.com","pin":"123456"}`)
+	req := httptest.NewRequest("POST", "/pin/validar", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("app.Test error: %v", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != 200 {
+		b, _ := io.ReadAll(resp.Body)
+		t.Fatalf("expected 200, got %d. body=%s", resp.StatusCode, string(b))
+	}
+
+	var out struct {
+		Success bool `json:"success"`
+		Valid   bool `json:"valid"`
+	}
+	_ = json.NewDecoder(resp.Body).Decode(&out)
+
+	if !out.Success || !out.Valid {
+		t.Fatalf("expected success=true and valid=true, got %+v", out)
+	}
+
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatalf("db expectations not met: %v", err)
+	}
+}
+```
+
+### 2. Prueba para creacion de paypal
+
+Verifica que la creacion de un paypal sea añadido correctamente a la base de datos
+
+```go
+func TestCrearPaypal_Success(t *testing.T) {
+	db, mock, err := sqlmock.New(sqlmock.QueryMatcherOption(sqlmock.QueryMatcherRegexp))
+	if err != nil {
+		t.Fatalf("sqlmock.New error: %v", err)
+	}
+	defer db.Close()
+	dbPtr := &db
+
+
+	mock.ExpectBegin()
+
+
+	mock.ExpectQuery(`INSERT INTO metodos_pago`).
+		WithArgs(7).
+		WillReturnRows(sqlmock.NewRows([]string{"id_metodo"}).AddRow(12))
+
+
+	mock.ExpectExec(`INSERT INTO paypal`).
+		WithArgs(12, "cliente@gmail.com").
+		WillReturnResult(sqlmock.NewResult(0, 1))
+
+	mock.ExpectCommit()
+
+	app := fiber.New()
+	app.Post("/paypal", CrearPaypal(dbPtr))
+
+	body := []byte(`{"id_cliente":7,"email_paypal":"cliente@gmail.com"}`)
+	req := httptest.NewRequest("POST", "/paypal", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("app.Test error: %v", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != 201 {
+		b, _ := io.ReadAll(resp.Body)
+		t.Fatalf("expected 201, got %d. body=%s", resp.StatusCode, string(b))
+	}
+
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatalf("db expectations not met: %v", err)
+	}
+}
+```
+
+### 3. Prueba para vetar un usuario
+
+Se encarga de verificar que vetar un usuario funcione correctamente
+
+```go
+func TestVetarUsuario_AlreadyVetado(t *testing.T) {
+	db, mock, err := sqlmock.New(sqlmock.QueryMatcherOption(sqlmock.QueryMatcherRegexp))
+	if err != nil {
+		t.Fatalf("sqlmock.New error: %v", err)
+	}
+	defer db.Close()
+
+	dbPtr := &db
+
+	oldNotifier := notificarUsuarioPorID
+	notificarUsuarioPorID = func(_ **sql.DB, _ int, _, _ string) error {
+		t.Fatalf("notifier should not be called")
+		return nil
+	}
+	defer func() { notificarUsuarioPorID = oldNotifier }()
+
+	mock.ExpectQuery(`SELECT 1\s+FROM usuarios\s+WHERE id_usuario = @id`).
+		WithArgs(7).
+		WillReturnRows(sqlmock.NewRows([]string{"1"}).AddRow(1))
+
+	mock.ExpectBegin()
+
+	mock.ExpectExec(`UPDATE usuarios\s+SET estado = 'VETADO'`).
+		WithArgs(7).
+		WillReturnResult(sqlmock.NewResult(0, 0))
+
+	mock.ExpectRollback()
+
+	app := fiber.New()
+	app.Post("/admin/vetar", VetarUsuario(dbPtr))
+
+	body := []byte(`{"id_usuario":7,"razon":"x"}`)
+	req := httptest.NewRequest("POST", "/admin/vetar", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("app.Test error: %v", err)
+	}
+
+	if resp.StatusCode != 409 {
+		b, _ := io.ReadAll(resp.Body)
+		t.Fatalf("expected 409, got %d. body=%s", resp.StatusCode, string(b))
+	}
+
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatalf("db expectations not met: %v", err)
+	}
+}
+```
+
+### 4. Prueba para vetar un usuario temporalmente
+
+Se encarga de verificar que el veto sea temporal y no permanente
+
+```go
+func TestCrearVetoTemporal_Success(t *testing.T) {
+	db, mock, err := sqlmock.New(sqlmock.QueryMatcherOption(sqlmock.QueryMatcherRegexp))
+	if err != nil {
+		t.Fatalf("sqlmock.New error: %v", err)
+	}
+	defer db.Close()
+
+	dbPtr := &db
+
+	oldNotifier := notificarUsuarioPorID
+	notificarUsuarioPorID = func(_ **sql.DB, _ int, _, _ string) error { return nil }
+	defer func() { notificarUsuarioPorID = oldNotifier }()
+
+	mock.ExpectQuery(`SELECT 1\s+FROM usuarios\s+WHERE id_usuario = @id`).
+		WithArgs(7).
+		WillReturnRows(sqlmock.NewRows([]string{"1"}).AddRow(1))
+
+	mock.ExpectBegin()
+
+	mock.ExpectExec(`UPDATE usuarios\s+SET estado = 'VETADO'`).
+		WithArgs(7).
+		WillReturnResult(sqlmock.NewResult(0, 1))
+
+	mock.ExpectExec(`INSERT INTO vetos`).
+		WithArgs(
+			7,
+			"Incumplimiento de políticas",
+			sqlmock.AnyArg(),
+			sqlmock.AnyArg(),
+		).
+		WillReturnResult(sqlmock.NewResult(10, 1))
+
+	mock.ExpectCommit()
+
+	app := fiber.New()
+	app.Post("/admin/veto-temporal", CrearVetoTemporal(dbPtr))
+
+	body := []byte(`{"id_usuario":7,"razon":"Incumplimiento de políticas","dias":5}`)
+	req := httptest.NewRequest("POST", "/admin/veto-temporal", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("app.Test error: %v", err)
+	}
+
+	if resp.StatusCode != 201 {
+		b, _ := io.ReadAll(resp.Body)
+		t.Fatalf("expected 201, got %d. body=%s", resp.StatusCode, string(b))
+	}
+
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatalf("db expectations not met: %v", err)
+	}
+}
+```
+
+### 5. Prueba para creacion de cupon
+
+Se verifica que la creacion del cupon sea existosa y sea añadido correctamente a la base de datos
+
+```go
+func TestCrearCupon_Success(t *testing.T) {
+	db, mock, err := sqlmock.New(sqlmock.QueryMatcherOption(sqlmock.QueryMatcherRegexp))
+	if err != nil {
+		t.Fatalf("sqlmock.New error: %v", err)
+	}
+	defer db.Close()
+
+	dbPtr := &db
+
+	fechaExp := time.Date(2025, 12, 31, 0, 0, 0, 0, time.UTC)
+
+	mock.ExpectQuery(`INSERT INTO cupones`).
+		WithArgs(
+			"DESC10",
+			30.0,
+			fechaExp,
+			"OTRO",
+			1,
+		).
+		WillReturnRows(sqlmock.NewRows([]string{"id_cupon"}).AddRow(123))
+
+	app := fiber.New()
+	app.Post("/cupones", CrearCupon(dbPtr))
+
+	body := []byte(`{
+		"codigo":"DESC10",
+		"descuento":30,
+		"fecha_expiracion":"2025-12-31",
+		"tipo":"OTRO",
+		"id_creador":1
+	}`)
+
+	req := httptest.NewRequest("POST", "/cupones", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := app.Test(req)
+	if err != nil {
+		t.Fatalf("app.Test error: %v", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != 201 {
+		b, _ := io.ReadAll(resp.Body)
+		t.Fatalf("expected 201, got %d. body=%s", resp.StatusCode, string(b))
+	}
+
+	var out map[string]any
+	_ = json.NewDecoder(resp.Body).Decode(&out)
+	if out["success"] != true {
+		t.Fatalf("expected success=true, got %+v", out)
+	}
+
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatalf("db expectations not met: %v", err)
+	}
+}
+```
+
+# Pruebas End to End (2E2)
+
+## ¿Que es una prueba End to End?
+
+Esta es una metodología de prueba de software que simula el flujo completo de un usuario final en una aplicación, desde el principio hasta el fina.
+
+```Python
+    # USO DE SELENIUM PARA LAS PRUEBAS E2E
+    from selenium import webdriver
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+    from time import sleep
+    import random
+```
+
+Para todas la pruebas se utilizaran estas librerias ya que se utilizara selenium para realizar las pruebas.
+
+### 1. Prueba Agregar Paypal
+
+```Python
+try:
+
+    driver.get("http://localhost:5173/login")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "email"))
+    ).send_keys("diegoapablo@gmail.com")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "password"))
+    ).send_keys("1Pruebas@@2025")
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Iniciar')]")
+        )
+    ).click()
+
+    wait.until(lambda d: "/alojamientos_clientes" in d.current_url)
+
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Pagos')]")
+        )
+    ).click()
+
+    wait.until(lambda d: "/gestion_pagos" in d.current_url)
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Registrar PayPal')]")
+        )
+    ).click()
+
+    random_number = random.randint(1000, 9999)
+
+    wait.until(
+        EC.visibility_of_element_located(
+            (By.XPATH, "//input[@placeholder='email@dominio.com']")
+        )
+    ).send_keys(f"paypal_test{random_number}@correo.com")
+
+    sleep(1)
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[@type='submit' and contains(., 'Registrar tarjeta')]")
+        )
+    ).click()
+
+    sleep(2)
+
+    wait.until(
+        EC.presence_of_element_located(
+            (By.XPATH, "//h4[contains(., 'PayPals registrados')]")
+        )
+    )
+
+    print("Test E2E Agregar PayPal ready")
+
+finally:
+    driver.quit()
+
+```
+
+Este código simula el comportamiento completo de un usuario real que inicia sesión en la aplicación, navega hasta la sección de pagos y registra exitosamente un PayPal, verificando que todo el flujo funcione correctamente.
+
+### 2. Editar perfil cliente ERROR
+
+```Python
+    try:
+    driver.get("http://localhost:5173/login")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "email"))
+    ).send_keys("diegoapablo@gmail.com")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "password"))
+    ).send_keys("1Pruebas@@2025")
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Iniciar')]")
+        )
+    ).click()
+
+    wait.until(lambda d: "/alojamientos_clientes" in d.current_url)
+    
+    driver.get("http://localhost:5173/editar_perfil")
+
+    wait.until(EC.presence_of_element_located((By.ID, "nombre")))
+
+    driver.find_element(By.ID, "contrasena").send_keys("Password@123")
+    driver.find_element(By.ID, "confirmar_contrasena").send_keys("Password@456")
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Guardar cambios')]")
+        )
+    ).click()
+
+    sleep(3)
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Sí, enviar')]")
+        )
+    ).click()
+
+    wait.until(
+        EC.presence_of_element_located(
+            (By.XPATH, "//*[contains(text(),'Las contraseñas no coinciden')]")
+        )
+    )
+
+    sleep(2)
+
+    print("Test E2E Editar Perfil Erróneo PASÓ")
+
+finally:
+    driver.quit()
+
+```
+
+Este código simula el comportamiento de un usuario que inicia sesión en la aplicación, accede a la edición de su perfil, intenta cambiar la contraseña ingresando valores diferentes y verifica que el sistema muestre el mensaje de error correspondiente por contraseñas no coincidentes.
+
+### 3. Login Error
+
+```PYTHON
+try:
+    driver.get("http://localhost:5173/login")
+    wait.until(
+        EC.presence_of_element_located((By.ID, "email"))
+    ).send_keys("diegoapblo@gmail.com")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "password"))
+    ).send_keys("1Pruebas@@2025")
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Iniciar')]")
+        )
+    ).click()
+
+    wait.until(
+        EC.presence_of_element_located(
+            (By.XPATH, "//*[contains(text(), 'Este usuario/correo aun no ha sido regustrado')]")
+        )
+    )
+    time.sleep(3)
+
+    print("Login Erróneo: el usuario NO fue registrado y se mostró un error")
+
+finally:
+    driver.quit()
+
+```
+
+Este código simula un intento de inicio de sesión con credenciales de un usuario no registrado y verifica que el sistema muestre el mensaje de error correspondiente.
+
+### 4. Login Existoso
+
+```python
+try:
+    driver.get("http://localhost:5173/login")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "email"))
+    ).send_keys("diegoapablo@gmail.com")
+
+    wait.until(
+        EC.presence_of_element_located((By.ID, "password"))
+    ).send_keys("1Pruebas@@2025")
+
+    sleep(2)
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Iniciar')]")
+        )
+    ).click()
+
+    wait.until(lambda d: "/alojamientos_clientes" in d.current_url)
+
+    sleep(3)
+
+    print("Login exitoso: el usuario fue autenticado y redirigido")
+
+finally:
+    driver.quit()
+
+```
+
+Este código simula el inicio de sesión de un usuario con credenciales válidas y verifica que la autenticación sea exitosa al redirigirlo a su página principal.
+
+### 5. Registro ERROR
+
+```python
+try:
+    driver.get("http://localhost:5173/register")
+
+    wait.until(EC.presence_of_element_located((By.ID, "nombre"))).send_keys("Juan")
+    driver.find_element(By.ID, "apellido").send_keys("Perez")
+    driver.find_element(By.ID, "telefono").send_keys("12345678")
+    driver.find_element(By.ID, "telefonoRespaldo").send_keys("87654321")
+    driver.find_element(By.ID, "correo").send_keys("juan@test.com")
+
+    driver.find_element(By.ID, "password").send_keys("Password@123")
+    driver.find_element(By.ID, "passwordConfirm").send_keys("Password@456")
+
+    wait.until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Registrar cliente')]")
+        )
+    ).click()
+
+    wait.until(
+        EC.presence_of_element_located(
+            (By.XPATH, "//*[contains(text(),'no coinciden')]")
+        )
+    )
+
+    print("Test Registro Erróneo Correcto (contraseñas no coinciden)")
+
+    sleep(3)
+
+finally:
+    driver.quit()
+
+```
+
+Este código simula el registro de un nuevo cliente ingresando contraseñas diferentes y verifica que el sistema muestre el mensaje de error indicando que las contraseñas no coinciden.
+
+## 6 PRINCIPIOS HEURÍSTICOS DE JAKOB NIELSEN
+
+### 1. Visibilidad del estado del sistema
+
+El sistema debe mantener al usuario informado de forma clara y oportuna sobre lo que está ocurriendo y cuál es el estado actual; por ejemplo, un modal de confirmación que muestra el nombre del huésped, las fechas, el total estimado y las opciones de "Confirmar" o "Cancelar" comunica exactamente qué acción está pendiente y sus consecuencias, reduciendo la incertidumbre y ayudando al usuario a tomar una decisión correcta.
+
+![alt text](img/1.png)
+
+### 2. Control y libertad del usuario
+
+En esta interfaz, el modal de pago presenta varias opciones de método, un campo opcional para cupón y botones claramente diferenciados para cancelar o pagar, lo que ofrece rutas alternativas y una salida inmediata si el usuario cambia de opinión, reduciendo el riesgo de errores y aumentando la sensación de control durante el proceso de compra.
+
+![alt text](img/2.png)
+
+### 3. Prevención de errores
+
+La prevención de errores se evidencia en este modal al requerir una confirmación explícita antes de realizar una acción irreversible: el título y el icono de eliminación, el mensaje claro “Esta acción es permanente y no se puede deshacer” y los botones contrastados («Cancelar» y «Eliminar») advierten sobre las consecuencias y obligan al usuario a detenerse y reconsiderar, reduciendo clics accidentales y facilitando la recuperación al ofrecer una salida segura (Cancelar) antes de ejecutar la operación destructiva.
+
+![alt text](img/3.png)
+
+### 4. Reconocimiento antes que memorización
+
+En la pantalla de Gestión de Pagos esto se cumple al listar los métodos guardados con identificadores claros (últimos dígitos/vencimiento y saldo), botones de acción evidentes (Aumentar saldo, Editar, Eliminar, Registrar tarjeta) y secciones separadas para tarjetas y PayPal, de modo que el usuario solo reconoce y selecciona la opción adecuada sin tener que memorizar datos de pantallas anteriores.
+
+![alt text](img/4.png)
+
+### 5. Flexibilidad y eficiencia
+
+En este caso el menú desplegable junto al avatar muestra accesos directos claros a "Ver perfil", "Editar perfil" y "Cerrar sesión", facilitando operaciones frecuentes sin navegar por varias pantallas y mejorando la eficiencia.
+
+![alt text](img/5.png)
+
+### 6. Diseño estético y minimalista
+
+Se cumple en los reportes de aerolínea mediante una disposición limpia y jerarquizada: tarjetas y secciones con suficiente espacio en blanco, tipografía clara y tamaños contrastantes que resaltan métricas clave (total de ganancias, porcentaje, cantidad de ventas), colores limitados y significativos para estados (programado, retrasado, cancelado) y elementos visuales sutiles como bordes redondeados y iconos que guían sin recargar; en conjunto la interfaz muestra solo la información relevante en cada bloque, facilitando la lectura rápida y reduciendo el ruido visual.
+
+<div style="display:flex;gap:1rem;flex-wrap:nowrap;align-items:flex-start;width:100%;">
+  <img src="img/6.png" alt="imagen 1" style="width:49%;height:auto;object-fit:cover;border-radius:8px;" />
+  <img src="img/7.png" alt="imagen 2" style="width:49%;height:auto;object-fit:cover;border-radius:8px;" />
+</div>

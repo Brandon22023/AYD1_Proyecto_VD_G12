@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  sqlserver:
+    build: .
+    container_name: sqlserver_ayd
+    ports:
+      - "${SQL_PORT:-14332}:1433"
+    env_file:
+      - .env
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA}
+      SA_PASSWORD: ${SA_PASSWORD}
+      MSSQL_PID: ${MSSQL_PID}
+    volumes:
+      - sqlserverdata:/var/opt/mssql
+
+volumes:
+  sqlserverdata:

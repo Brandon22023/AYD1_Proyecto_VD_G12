@@ -1,0 +1,596 @@
+<div align="center">
+
+# Universidad de San Carlos de Guatemala
+## Facultad de Ingeniería
+### Escuela de Ciencias y Sistemas
+
+<br>
+
+**Curso:** Análisis y Diseño de Sistemas 1
+<br>
+**Tutor Académico:** José Manuel Ibarra Pirir
+
+<br>
+<br>
+
+## *MANUAL DE USUARIO*
+# Proyecto: Sistema de gestión de vuelos y alojamientos
+# "BKNG-HUB"
+
+<br>
+<br>
+
+### Listado de Integrantes
+
+| Carnet | Nombre Completo |
+|:---:|:---|
+| 202300644 | Jeremy Estuardo Orellana Aldana |
+| 202300813 | Brandon Antonio Marroquin Pérez |
+| 202300582 | Paula Isabel Ejcalon Gonzales |
+| 202300485 | Diego Alexander Pablo Subuyuj |
+| 202200091 | Eduardo Antonio Reyes Pineda |
+| 202307691 | Thanya Lisseth Mazariegos Morales |
+
+<br>
+<br>
+<br>
+
+**Fecha de entrega:**
+<br>
+18 de diciembre de 2025
+
+</div>
+
+
+
+
+
+
+
+
+***
+
+# Manual de usuario - BKNG-HUB
+## Sistema de gestión de vuelos y alojamientos
+
+###  Introducción
+BKNG-HUB es una plataforma digital diseñada para transformar la experiencia de planificación de viajes. Este sistema ha sido desarrollado para centralizar la búsqueda y reservación de alojamientos y vuelos en un solo lugar, proporcionando una solución moderna, eficiente y segura para todas sus necesidades de viaje
+
+En el siguiente manual le daremos una guía paso a paso para que aproveche todas las funcionalidades de nuestra platarforma, independientemente de su rol como usuario.
+
+## *Funcionalidad del Sistema*
+Al entrar lo primero que se vera sera el inicio de sesión, como no tenemos cuenta aún le damos clic en el botón "Registrate". 
+![inicio](image.png)
+
+Para empezar BKNG-HUB maneja 4 tipos de usuario: cliente, socio de alojamiento, compañias aereas y administrador. Según sus necesidades siga los siguientes pasos:
+
+### *Cliente*
+En la página "Registro de usuario" seleccione Cliente y llene el formulario según corresponda. En caso se haya confundido al llenarlo puede presionar "Limpiar".
+
+![registro cliente](image-1.png)
+
+Al terminar de colocar sus datos de forma correcta hace clic en "Registrar cliente".
+
+![Mensaje cliente registrado](image-2.png)
+
+Debera aparecer este mensaje en pantalla para confirmar tu registro. 
+Ahora nos dirigimos al botón "Volver al login"
+
+![login](image-3.png)
+
+Acá colocamos nuestra credenciales registradas y le damos a "Iniciar sesión"
+
+Esto nos mostrará una nueva página en la cual tendremos que verificar nuestro correo para iniciar sesión.
+
+![alt text](image-4.png)
+
+Nos tiene que llegar un correo de esta forma.
+
+![alt text](image-5.png)
+
+Colocamos el código correspondiente y le damos verificar.
+
+#### NOTA: 
+Los códigos solo tienen 2 minutos de validez en caso tu codigo se haya expirado puedes solicitar otro dandole al boton "Reenviar".
+
+![alt text](image-6.png)
+
+Cuando nuestro correo este verificado podremos iniciar sesion tranquilamente y navegar en nuestro módulo.
+
+ ![alt text](image-31.png)
+
+Se cuenta con un botón de "Cerrar sesión" en caso se necesite, ademas de ver perfil y editar perfil
+
+ ![alt text](image-33.png)
+
+ si le damos al ver perfil veremos el perfil del cliente con toda su informacion y ademas se podra editar perfil desde un boton de ahi si usted desea
+
+ ![alt text](image-34.png)
+
+En editar perfil aqui podras cambiar todos los campos a excepcion del correo electronico y solo le daras en guardar cambios nada mas
+
+![alt text](image-35.png)
+
+Luego de eso aparecera un model con una ventana para que decidas si cancelar o confirmar los cambios
+
+![alt text](image-36.png)
+
+Regresando a alojamiento aqui podras filtrarlo segun tus deseos y busacar los alojamientos que quisieras y en las fechas de inicio y final ahi configuras cuantos dias quieres, que dia empiezas y que dia finalizas antes de hacer una reserva
+
+![alt text](image-38.png)
+
+Al presionar encima de un alojamiento veras algunas fotos de dicho alojamiento e informacion de dicha reservacion
+
+![alt text](image-39.png)
+
+En la parte de abajo tendras una parte para poder comentar y colocar las estrellas segun como fue tu experiencia en dicho alojamiento
+
+![alt text](image-40.png)
+
+luego de eso veras tu comentario desde arriba como nueva
+
+![alt text](image-41.png)
+
+ademas de eso podras reservar dicho alojamiento y a la ves podras reservar un vuelo segun los mejores calificados  o los que hay disponibles en caso que no hayan muchos vuelos, luego de eso veras una ventana para confirmar dicho alojamiento 
+
+![alt text](image-42.png)
+
+para el caso del vuelo es similar, ahi encontraras los filtros y ademas los vuelos disponibles
+
+![alt text](image-43.png)
+
+si le damos en detalles veremos la informacion del vuelo y podremos reservar uno
+
+![alt text](image-44.png)
+
+de igual manera podremos hacer una reseña, puntuacion y reservar un alojamiento aparte del vuelo claro esta
+
+![alt text](image-45.png)
+
+si presionamos los redondos veremos todos los disponibles y ademas de eso podremos ver mas detalles al respecto
+
+![alt text](image-46.png)
+
+luego de reservar un vuelo, le saldra este mensaje de confirmacion para que lo piense detalladamente antes de darle en aceptar
+
+![alt text](image-47.png)
+
+AQUI EN este apartado de pagos podras ver que podras crear una tarjeta y cuenta de paypal si asi lo desea
+
+![alt text](image-48.png)
+
+Al darle al boton de registrar tarjeta aqui podra registrar una eso si llenando los siguientes campos
+
+![alt text](image-49.png)
+
+
+Luego de llenar todo podra ver como se ha creado de manera exitosa dicha tarjeta y podra usarla como usted quiera
+
+![alt text](image-50.png)
+
+Al darle en aumentar saldo usted podra aumentar el saldo que desea, no hay monto minimo, usted define sus limites
+
+![alt text](image-51.png)
+
+Al darle en editar usted podra editar informacion de dicha tarjeta, en caso de que haya colocado datos erroneos
+
+![alt text](image-52.png)
+
+Al darle en eliminar usted podra eliminar dicha tarjeta, claro que le aparecera una ventana para que piense antes de hacerlo, con el fin de evitar clicks no deseados o clicks por accidente
+
+![alt text](image-53.png)
+
+De igual manera podra registrar una cuentad de paypal si asi lo desea
+
+![alt text](image-54.png)
+
+Y ahi se quedaria registrado dicho paypal
+
+![alt text](image-55.png)
+
+Las tarjetas se usan en la parte del carrito de compras donde como puede ver ahi, estan todos los carritos que se han dado
+
+![alt text](image-56.png)
+
+Pero antes de entrar a pagar quiero hablarles sobre los cupones ya que aqui es donde se usan y como ven me acaba de llegar uno y al parecer es de vuelos, asi de igual manera llegarian los de alojamientos asi que tenlo en cuenta
+
+![alt text](image-57.png)
+
+
+Ahora si a pagar y como ves me pide espacio de cupon en caso de que lo tengamos, y como me llego uno entonces toca usarlo y seleccionamos un metodo de pago, para esta vez usare la tarjeta
+
+![alt text](image-59.png)
+
+Y como pueden ver aqui esta el resumen de mi compra y de como ahi se fue todo mi aguinaldo para este diciembre
+
+![alt text](image-60.png)
+
+y ahora tendremos el carrito vacio de tal manera que ya pagamos todo
+
+![alt text](image-61.png)
+
+Ahora iremos a probar con la forma de paypal, pero antes que nada ya tengo un cupon de alojamientos
+
+![alt text](image-62.png)
+
+
+Ahora si podremos ver la parte del pago con paypal
+
+![alt text](image-63.png)
+
+aqui tendremos que ingresar el pin recibido para confirmar nuestro paypal
+
+![alt text](image-64.png)
+
+y ya con eso podremos dar por terminado el pago con paypal
+
+![alt text](image-65.png)
+
+aqui podremos ver la parte de reembolsos por si no estamos conformes con nuestro pago y queremos la devolucion de nuestro dinero
+
+![alt text](image-66.png)
+
+hacer un reembolso y luego pasara lo siguiente
+
+![alt text](image-71.png)
+
+luego de hacer hecho el reembolso tendremos las siguientes solicitudes donde podremos ver si nos aceptaron el reembolo o nos rechazaron el reembolso
+
+![alt text](image-67.png)
+
+
+ademas de eso si vamos al apartado de reportes podremos ver lugar donde podremos reportar ya sea un alojamiento o un vuelo, y enviar una foto de la situacion
+
+![alt text](image-68.png)
+
+luego de llenar los datos y enviar veremos en la parte de abajo la parte que nos dice que fue enviado dicho reporte
+
+![alt text](image-69.png)
+
+ademas de eso podremos ver como estan los estados de los demas reportes, si estan enviados, rechazados o aceptados
+
+![alt text](image-70.png)
+
+ahora con eso ya podremos cerrar sesion por lo que eso fue todo por parte de clientes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### *Socio de alojamiento*
+En la página "Registro de usuario" seleccione Socio y llene el formulario según corresponda. En caso se haya confundido al llenarlo puede presionar "Limpiar".
+
+![alt text](image-9.png)
+
+Al terminar de colocar sus datos de forma correcta hace clic en "Registrar socio". Acá quedara a la espera que el administrador apruebe su registro y envié un correo con una contraseña temporal que se le proporcionará.
+
+![alt text](image-10.png)
+
+Al llegar el correo con la contraseña que proporcionó el administrador, podrá iniciar sesión con sus datos correspondientes.
+
+![alt text](image-11.png)
+
+Aca se le pedirá verificar su correo electrónico con un código que se le enviará al mismo.
+
+![alt text](image-12.png)
+
+Colocamos el código correspondiente y le damos verificar.
+
+#### NOTA: 
+Los códigos solo tienen 2 minutos de validez en caso tu codigo se haya expirado puedes solicitar otro dandole al boton "Reenviar".
+
+Al ingresar se le pedirá un cambio de contraseña.
+
+![alt text](image-13.png)
+
+Colocamos una contraseña que cumpla con las restrucciones establecidas y podras navegar en nuestra platafroma de forma tranquila.
+
+![alt text](image-92.png)
+
+Al ingresar estaremos ubicados en la pestaña Alojamientos, esta se encarga de llevar todo el registro de los alojamientos que maneja el socio.
+
+![alt text](image-96.png)
+
+Al presionar un alojamiento en especifico podemos ver mas detalles de este y las reseñas que ha dejado nuestros clientes. Se cuenta con un botón para responder cada reseña.
+
+Tambien se cuenta con botones para  Editar, Ocultar o Eliminar el alojamiento.
+
+![alt text](image-93.png)
+
+Podemos observar un botón para registrar de forma manual los alojamientos. 
+
+![alt text](image-94.png)
+
+El socio tambien tiene acceso a un calendario donde podra ver de forma mas organizada los estados de sus reservas.
+
+![alt text](image-95.png)
+
+En el modulo encontramos la pestaña de cupones
+
+![alt text](image-97.png)
+
+Aca podemos crear los cupones para que nuestros clientes puedan obtener un descuento en sus reservas.
+
+![alt text](image-98.png)
+
+En la pestaña reporte socios podemos encontrar un reporte de la calificaciones y reseñas que nuestros clientes han dado a un respectivo alojamiento.
+
+![alt text](image-99.png)
+
+![alt text](image-100.png)
+
+Tambien incluye un reporte con todas las ganancias que se han registrado.
+
+![alt text](image-131.png)
+
+Y otro sobre el tiempo que ha sido usado ese alojamiento y por quién.
+
+![alt text](image-101.png)
+
+En caso un cliente haya inclumplido las normas la plataforma proporciona un espacio para que los socios puedan reportar estos clientes.
+
+![alt text](image-102.png)
+
+![alt text](image-103.png)
+
+Al darle en reportar podremos detallar nuestro reporte con la opción de adjuntar evidencia.
+
+![alt text](image-104.png)
+
+El modulo tambien ofrece las siguientes opciones de perfil.
+
+![alt text](image-105.png)
+
+Ver perfil: Podremos ver los datos con los que nos registramos en la plataforma.
+
+![alt text](image-132.png)
+
+Editar perfil: En caso se quiera modificar algo de nuestro perfil.
+
+![alt text](image-133.png)
+
+Se cuenta con un botón de "Cerrar sesión" en caso se necesite.
+
+![alt text](image-134.png)
+
+Y finalmente la pestaña de notificaciones 
+
+![alt text](image-107.png)
+
+En la que podremos observar notificaciones en tiempo real de cada gestión importante.
+
+### *Compañia Aerea*
+En la página "Registro de usuario" seleccione Compañia y llene el formulario según corresponda. En caso se haya confundido al llenarlo puede presionar "Limpiar".
+
+
+Al terminar de colocar sus datos de forma correcta hace clic en "Registrar compañia".
+
+![alt text](image-26.png)
+
+Debera aparecer este mensaje en pantalla para confirmar tu registro. 
+
+![alt text](image-25.png)
+
+El administrador debe agendar una cita y esta le llegará a su correo con el que se registro.
+
+![alt text](image-28.png)
+
+Despues de la cita quedara a la espera que el administrador apruebe su registro y envié un correo con un usuario y contraseña.
+
+![alt text](image-29.png)
+
+Al llegar el correo con el usuario y contraseña que proporcionó el administrador, podrá iniciar sesión con sus datos correspondientes.
+
+![alt text](image-11.png)
+
+Aca se le pedirá verificar su correo electrónico con un código que se le enviará al mismo.
+
+![alt text](image-12.png)
+
+Colocamos el código correspondiente y le damos verificar.
+
+#### NOTA: 
+Los códigos solo tienen 2 minutos de validez en caso tu codigo se haya expirado puedes solicitar otro dandole al boton "Reenviar".
+
+Cuando nuestro correo este verificado podremos iniciar sesion tranquilamente y navegar en nuestro módulo.
+
+![alt text](image-72.png)
+
+Lo primero que veremos al ingresar al módulo de compañias aereas sera la pestaña vuelos.
+
+![alt text](image-73.png)
+
+Aca podremos ver todos los vuelos que nuestra compañia ha registrado en la plataforma y realizar una busqueda con los filtros que se desee.
+
+![alt text](image-74.png)
+
+Tambien observamos los siguientes botones: 
+
+Crear Vuelo: Nos permite registrar vuelos de forma manual, ya sea un vuelo sencillo o uno redondo.
+
+![alt text](image-75.png)
+
+![alt text](image-76.png)
+
+Cargar CSV: Nos permite realizar el registro de vuelo de forma masiva por medio de un archivo csv.
+
+![alt text](image-77.png)
+
+Refrescar: Nos permite refrescar la tabla de registros en caso sea necesario.
+
+En la pestaña reportes podemos observar toda la actividad de nuestra compañia.
+
+![alt text](image-78.png)
+
+Reporte ganancias: Se observa el registro de las ganancias que obtuvo tanto la compañia como la plataforma.
+
+![alt text](image-79.png)
+
+Historial de vuelos vendidos: Se observa de forma detallada el registro de vuelos vendidos por la compañia.
+
+![alt text](image-80.png)
+
+Calificación y reseñas: Se observa de forma detallada las calificaciones y reseñas de los clientes.
+
+![alt text](image-81.png)
+
+Reporte de estado de los vuelos: Se observa el estado de cada vuelo que la compañia ha registrado con el filtro correspondiente.
+
+![alt text](image-82.png)
+
+Reporte de clientes con problemas: Presenta un historial con todos los reportes que ha recibido la compañia y el estado en el que se encuentran.
+
+![alt text](image-84.png)
+
+Encontramos tambien en el modulo la pestaña cupones.
+
+![alt text](image-85.png)
+
+Esta nos permite generar cupones para que nuestros clientes puedan usar en sus vuelos.
+
+![alt text](image-86.png)
+
+El módulo también cuenta con las siguientes opciones de perfil.
+
+![alt text](image-87.png)
+
+En Ver perfil podemos observar toda nuestra información.
+
+![alt text](image-88.png)
+
+En caso queramos cambiar algo podemos ubicarnos en la opción de Editar perfil.
+
+![alt text](image-89.png)
+
+Esta nos permite modificar cualquier cosa de nuestro perfil siempre que el administrador acepte esos cambios.
+
+![alt text](image-90.png)
+
+Se cuenta con un botón de "Cerrar sesión" en caso se necesite.
+
+También encontraremos la pestaña donde estaran todas nuestras notificaciones.
+
+![alt text](image-91.png)
+
+### *Administrador*
+Solo los administradores pueden registrar otros administradores.
+Al encontrarnos en el modulo administrador nos dirigimos a menú y presionamos el apartado "Registrar otros administradores".
+
+![alt text](image-16.png)
+
+Llenamos el formulario con los datos correspondientes del nuevo administrador y le damos "Registrar administrador".
+
+![alt text](image-17.png)
+
+Debemos recibir el mensaje de confirmación del registro. Acá nuestro nuevo administración ya puede iniciar sesión con sus credenciales correspondientes.
+
+Al iniciar sesión, como tiene doble verificación siempre va a tener que recibir un código en su correo electronico y lo debe proporcionar.
+
+![alt text](image-21.png)
+
+Colocamos el código correspondiente y le damos verificar.
+
+![alt text](image-19.png)
+
+#### NOTA: 
+Los códigos solo tienen 2 minutos de validez en caso tu codigo se haya expirado puedes solicitar otro dandole al boton "Reenviar".
+
+Cuando nuestro correo este verificado podremos iniciar sesion tranquilamente y navegar en nuestro módulo.
+
+![alt text](image-18.png)
+
+Se cuenta con un botón de "Cerrar sesión" en caso se necesite.
+
+![alt text](image-20.png)
+
+En el módulo administrador también podemos encontrar las siguientes funciones en la barra menú:
+
+Solicitudes de registro de socios: Acá podremos aceptar o rechazar los socios que se quieran registrar en nuestra plataforma.
+
+![alt text](image-22.png)
+
+Solicitudes de registro de compañias aereas: Acá podremos aceptar o rechazar compañias aereas que se quieran registrar en nuestra plataforma. 
+
+![alt text](image-23.png)
+
+Esto nos va a dirigir para programar una cita con la compañia.
+
+![alt text](image-27.png)
+
+Citas agendadas: Podremos verificar las citas que hemos agendado para aprobar compañias aereas en nuestra plataforma.
+![alt text](image-24.png)
+
+En la pestaña usuarios podremos visualizar un listado de todos los usuarios que han sido registrados en nuestra plataforma. 
+
+![alt text](image-113.png)
+
+Cuenta con las opciones de Editar y Vetar en caso sea necesario. 
+
+![alt text](image-112.png)
+
+![alt text](image-109.png)
+
+En el panel admin se encuentra la opción de Reportes, aca se pueden observar todos los reportes que han hecho los clientes de nuestra plataforma.
+
+![alt text](image-114.png)
+
+
+En la pestaña Solicitudes Cambios de perfiles se podra administrar que usuarios han solicitado una modificación.
+
+![alt text](image-115.png)
+
+Y por ultimo en esta pestaña encontramos las Solicitudes de Reembolso, las cuales podremos aceptar o rechazar segun sea el caso.
+
+![alt text](image-116.png)
+
+En la pestaña reportes de nuestra plataforma se puede encontrar una variedad de reportes sobre los registros de clientes, usuarios vetados, destinos preferidos, usos de los clientes, entre otros. Estos reportes se pueden descargar en formato pdf si es neceasario.
+
+![alt text](image-117.png)
+
+![alt text](image-118.png)
+
+![alt text](image-119.png)
+
+![alt text](image-120.png)
+
+![alt text](image-121.png)
+
+![alt text](image-122.png)
+
+![alt text](image-123.png)
+
+![alt text](image-124.png)
+
+![alt text](image-125.png)
+
+![alt text](image-126.png)
+
+En la pestaña Información de nuestro módulo se puede encontrar un historial con todos los vuelos y alojamientos registrados en la plataforma con su respectivo estado.
+
+![alt text](image-127.png)
+
+![alt text](image-128.png)
+
+El modulo tambien cuenta con las siguientes opciones de perfil.
+
+![alt text](image-111.png)
+
+Ver perfil: Nos permite ver la información de nuestro usuario logueado.
+
+Editar Perfil: Nos permite realizar modificaciones de nuestros datos en caso sea necesario.
+
+![alt text](image-129.png)
+
+Y en la esquina superior derecha se encuentra una barra de notificaciones para recibir avisos en tiempo real. 
+
+![alt text](image-130.png)

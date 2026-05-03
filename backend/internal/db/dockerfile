@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/mssql/server:2022-latest
+
+USER root
+
+RUN mkdir -p /usr/src/app
+WORKDIR /usr/src/app
+
+COPY ./init/init.sql ./init.sql
+COPY ./entrypoint.sh ./entrypoint.sh 
+
+RUN chmod +x ./entrypoint.sh
+
+EXPOSE 1433
+
+CMD /bin/bash ./entrypoint.sh
